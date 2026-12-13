@@ -31,6 +31,9 @@ rack-scanner audit <path> [--format text|json|html] [--out <file>]
 Exit codes: 0 = no findings at or above the threshold, 1 = warnings,
 2 = blockers.
 
+> Note: the desktop app runs its TypeScript audit engine via your
+> system Node.js (version 18 or newer) — please install Node.js first.
+
 The engine is pure TypeScript (NodeNext, no Electron): the same code powers
 the CLI, the desktop GUI, and the test corpus (`tests/corpus-baseline.json`,
 seeded-bad fixture plus the full Warrior Audio Labs plugin corpus).

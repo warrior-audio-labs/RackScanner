@@ -1,0 +1,121 @@
+name: Build and publish Rack Scanner app
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build-app:
+    name: Build app (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS ARM64
+            os: macos-latest
+            target: aarch64-apple-darwin
+            args: --target aarch64-apple-darwin
+          - name: macOS Intel
+            os: macos-latest
+            target: x86_64-apple-darwin
+            args: --target x86_64-apple-darwin
+          - name: Windows x64
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            args: ""
+          - name: Linux x64
+            os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            args: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Linux dependencies
+        if: matrix.os == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+          key: ${{ matrix.target }}
+      - name: Build app and upload to release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: ./src-tauri
+          tagName: ${{ github.ref_name }}
+          releaseName: "Rack Scanner ${{ github.ref_name }}"
+          releaseBody: |
+            Rack Scanner audits VCV Rack plugins for RackAccess accessibility.
+
+            Downloads:
+            - macOS: .dmg/.app for Apple silicon (ARM64) and Intel (x64)
+            - Windows: .msi/.exe installer (x64)
+            - Linux: .AppImage/.deb (x64)
+            - CLI: rack-scanner-cli-<version>.tar.gz (Node.js required)
+
+            Note: the desktop app runs its TypeScript audit engine via your
+            system Node.js (v18 or newer) — please install Node.js first.
+
+            Battlestation bundle users: this tool is published separately
+            from the plugin bundle (Apache-2.0; see the repository README).
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}
+
+  build-cli:
+    name: Build CLI tarball
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build CLI
+        run: |
+          npm ci
+          npm run build
+          version="${GITHUB_REF_NAME#v}"
+          mkdir -p "rack-scanner-cli-$version"
+          cp -r dist "rack-scanner-cli-$version/dist"
+          cp package.json "rack-scanner-cli-$version/"
+          cp README.md LICENSE "rack-scanner-cli-$version/" 2>/dev/null || true
+          tar -czf "rack-scanner-cli-$version.tar.gz" "rack-scanner-cli-$version"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rack-scanner-cli
+          path: rack-scanner-cli-*.tar.gz
+          retention-days: 1
+          compression-level: 0
+
+  publish-cli:
+    name: Attach CLI tarball to release
+    needs: [build-app, build-cli]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: rack-scanner-cli
+      - name: Upload CLI tarball
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.ref_name }}" rack-scanner-cli-*.tar.gz -R "${{ github.repository }}" --clobber
