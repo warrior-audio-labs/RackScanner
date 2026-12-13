@@ -1,0 +1,430 @@
+{
+  "AtomicRedux": {
+    "total": 9,
+    "byRule": {
+      "RS-W01": 1,
+      "RS-W03": 1,
+      "RS-W07": 1,
+      "RS-S01": 1,
+      "RS-S02": 1,
+      "RS-S05": 4
+    },
+    "widgets": 96,
+    "params": 59
+  },
+  "BreakMangler": {
+    "total": 6,
+    "byRule": {
+      "RS-W03": 1,
+      "RS-S01": 1,
+      "RS-S02": 3,
+      "RS-S05": 1
+    },
+    "widgets": 30,
+    "params": 38
+  },
+  "ClockStep": {
+    "total": 4,
+    "byRule": {
+      "RS-W07": 3,
+      "RS-S01": 1
+    },
+    "widgets": 5,
+    "params": 5
+  },
+  "ColliderSynth": {
+    "total": 5,
+    "byRule": {
+      "RS-W03": 1,
+      "RS-S01": 1,
+      "RS-S02": 3
+    },
+    "widgets": 6,
+    "params": 48
+  },
+  "Comp8": {
+    "total": 2,
+    "byRule": {
+      "RS-W03": 1,
+      "RS-S05": 1
+    },
+    "widgets": 37,
+    "params": 15
+  },
+  "ConFlyp": {
+    "total": 8,
+    "byRule": {
+      "RS-W02": 6,
+      "RS-W03": 1,
+      "RS-S05": 1
+    },
+    "widgets": 22,
+    "params": 22
+  },
+  "Crossfire": {
+    "total": 76,
+    "byRule": {
+      "RS-W02": 1,
+      "RS-W07": 67,
+      "RS-S01": 1,
+      "RS-S02": 7
+    },
+    "widgets": 23,
+    "params": 67
+  },
+  "DSQ": {
+    "total": 6,
+    "byRule": {
+      "RS-W07": 2,
+      "RS-S01": 1,
+      "RS-S02": 2,
+      "RS-S03": 1
+    },
+    "widgets": 57,
+    "params": 27
+  },
+  "DigiDreamDrums": {
+    "total": 25,
+    "byRule": {
+      "RS-W02": 25
+    },
+    "widgets": 66,
+    "params": 29
+  },
+  "DrumSampler": {
+    "total": 3,
+    "byRule": {
+      "RS-W03": 1,
+      "RS-S02": 1,
+      "RS-S04": 1
+    },
+    "widgets": 2,
+    "params": 11
+  },
+  "EasyCords": {
+    "total": 0,
+    "byRule": {},
+    "widgets": 11,
+    "params": 7
+  },
+  "EffectsMission": {
+    "total": 41,
+    "byRule": {
+      "RS-W02": 16,
+      "RS-W03": 1,
+      "RS-W07": 20,
+      "RS-S01": 1,
+      "RS-S02": 2,
+      "RS-S05": 1
+    },
+    "widgets": 31,
+    "params": 29
+  },
+  "FutureDrums": {
+    "total": 16,
+    "byRule": {
+      "RS-W02": 15,
+      "RS-S05": 1
+    },
+    "widgets": 20,
+    "params": 18
+  },
+  "LibrarianLegend": {
+    "total": 19,
+    "byRule": {
+      "RS-W02": 16,
+      "RS-S02": 3
+    },
+    "widgets": 25,
+    "params": 18
+  },
+  "MSQ": {
+    "total": 5,
+    "byRule": {
+      "RS-W07": 2,
+      "RS-S01": 1,
+      "RS-S02": 2
+    },
+    "widgets": 46,
+    "params": 34
+  },
+  "MelodySampler": {
+    "total": 6,
+    "byRule": {
+      "RS-W02": 2,
+      "RS-W03": 1,
+      "RS-S02": 1,
+      "RS-S04": 1,
+      "RS-S05": 1
+    },
+    "widgets": 4,
+    "params": 17
+  },
+  "QuadWaveTable": {
+    "total": 1,
+    "byRule": {
+      "RS-W03": 1
+    },
+    "widgets": 69,
+    "params": 33
+  },
+  "Quant8": {
+    "total": 2,
+    "byRule": {
+      "RS-W01": 1,
+      "RS-W03": 1
+    },
+    "widgets": 29,
+    "params": 11
+  },
+  "SGS300": {
+    "total": 1,
+    "byRule": {
+      "RS-W03": 1
+    },
+    "widgets": 36,
+    "params": 24
+  },
+  "SGS301": {
+    "total": 1,
+    "byRule": {
+      "RS-W03": 1
+    },
+    "widgets": 37,
+    "params": 24
+  },
+  "SGS302": {
+    "total": 11,
+    "byRule": {
+      "RS-W03": 1,
+      "RS-W07": 6,
+      "RS-S02": 1,
+      "RS-S05": 3
+    },
+    "widgets": 52,
+    "params": 8
+  },
+  "SGS303": {
+    "total": 6,
+    "byRule": {
+      "RS-S01": 1,
+      "RS-S02": 5
+    },
+    "widgets": 39,
+    "params": 28
+  },
+  "SGS304": {
+    "total": 3,
+    "byRule": {
+      "RS-W07": 1,
+      "RS-S01": 1,
+      "RS-S02": 1
+    },
+    "widgets": 40,
+    "params": 19
+  },
+  "SGS305": {
+    "total": 8,
+    "byRule": {
+      "RS-W02": 7,
+      "RS-S05": 1
+    },
+    "widgets": 37,
+    "params": 10
+  },
+  "SGS306": {
+    "total": 26,
+    "byRule": {
+      "RS-W02": 19,
+      "RS-W03": 1,
+      "RS-W07": 5,
+      "RS-S05": 1
+    },
+    "widgets": 42,
+    "params": 9
+  },
+  "SGS307": {
+    "total": 8,
+    "byRule": {
+      "RS-W07": 7,
+      "RS-S04": 1
+    },
+    "widgets": 44,
+    "params": 7
+  },
+  "SGS308": {
+    "total": 4,
+    "byRule": {
+      "RS-W07": 4
+    },
+    "widgets": 32,
+    "params": 4
+  },
+  "SGS309": {
+    "total": 2,
+    "byRule": {
+      "RS-S02": 1,
+      "RS-S05": 1
+    },
+    "widgets": 25,
+    "params": 9
+  },
+  "SGS310": {
+    "total": 9,
+    "byRule": {
+      "RS-W07": 4,
+      "RS-S04": 1,
+      "RS-S05": 4
+    },
+    "widgets": 34,
+    "params": 5
+  },
+  "SGS311": {
+    "total": 11,
+    "byRule": {
+      "RS-W03": 1,
+      "RS-W07": 10
+    },
+    "widgets": 54,
+    "params": 15
+  },
+  "SGS312": {
+    "total": 2,
+    "byRule": {
+      "RS-S05": 2
+    },
+    "widgets": 20,
+    "params": 10
+  },
+  "SGS313": {
+    "total": 6,
+    "byRule": {
+      "RS-S06": 1,
+      "RS-S02": 5
+    },
+    "widgets": 84,
+    "params": 47
+  },
+  "SGS314": {
+    "total": 1,
+    "byRule": {
+      "RS-S05": 1
+    },
+    "widgets": 6,
+    "params": 3
+  },
+  "SampleJockey": {
+    "total": 37,
+    "byRule": {
+      "RS-W01": 1,
+      "RS-W02": 14,
+      "RS-W03": 1,
+      "RS-W07": 19,
+      "RS-S02": 1,
+      "RS-S05": 1
+    },
+    "widgets": 20,
+    "params": 19
+  },
+  "SaveRackAccess": {
+    "total": 0,
+    "byRule": {},
+    "widgets": 3,
+    "params": 3
+  },
+  "SessionMod": {
+    "total": 33,
+    "byRule": {
+      "RS-W01": 1,
+      "RS-S06": 1,
+      "RS-W07": 27,
+      "RS-S01": 1,
+      "RS-S02": 2,
+      "RS-S05": 1
+    },
+    "widgets": 74,
+    "params": 52
+  },
+  "TrackerSeq": {
+    "total": 18,
+    "byRule": {
+      "RS-W01": 1,
+      "RS-W02": 6,
+      "RS-W07": 6,
+      "RS-S02": 5
+    },
+    "widgets": 92,
+    "params": 43
+  },
+  "TriVoiceDrums": {
+    "total": 2,
+    "byRule": {
+      "RS-W03": 1,
+      "RS-W07": 1
+    },
+    "widgets": 8,
+    "params": 44
+  },
+  "TropicLoop": {
+    "total": 3,
+    "byRule": {
+      "RS-W01": 1,
+      "RS-W07": 2
+    },
+    "widgets": 44,
+    "params": 28
+  },
+  "TropicRaine": {
+    "total": 41,
+    "byRule": {
+      "RS-W02": 36,
+      "RS-S01": 1,
+      "RS-S02": 3,
+      "RS-S05": 1
+    },
+    "widgets": 64,
+    "params": 29
+  },
+  "TropicStep": {
+    "total": 28,
+    "byRule": {
+      "RS-W02": 26,
+      "RS-S01": 1,
+      "RS-S02": 1
+    },
+    "widgets": 51,
+    "params": 25
+  },
+  "UltraTropic": {
+    "total": 0,
+    "byRule": {},
+    "widgets": 56,
+    "params": 32
+  },
+  "Warrmmie": {
+    "total": 0,
+    "byRule": {},
+    "widgets": 16,
+    "params": 4
+  },
+  "fd16": {
+    "total": 23,
+    "byRule": {
+      "RS-W03": 1,
+      "RS-W07": 22
+    },
+    "widgets": 10,
+    "params": 22
+  },
+  "map23": {
+    "total": 4,
+    "byRule": {
+      "RS-W02": 1,
+      "RS-W03": 1,
+      "RS-W04": 1,
+      "RS-S05": 1
+    },
+    "widgets": 12,
+    "params": 12
+  }
+}

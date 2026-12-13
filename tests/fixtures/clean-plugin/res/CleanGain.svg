@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="380" viewBox="0 0 100 380">
+<rect width="100" height="380" fill="#222222"/>
+<text x="50" y="68" text-anchor="middle">Gain</text>
+<text x="50" y="148" text-anchor="middle">In</text>
+<text x="50" y="218" text-anchor="middle">Out</text>
+</svg>

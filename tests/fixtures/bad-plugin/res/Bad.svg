@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="380" viewBox="0 0 100 380">
+<rect width="100" height="380" fill="#222222"/>
+<text x="40" y="48" text-anchor="middle">Good</text>
+<text x="40" y="288" text-anchor="middle">Tempo</text>
+<text x="40" y="328" text-anchor="middle">In</text>
+<text x="40" y="358" text-anchor="middle">Out</text>
+</svg>

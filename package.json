@@ -1,0 +1,17 @@
+{
+  "name": "rack-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "cli": "node dist/cli.js",
+    "build:web": "tsc -p tsconfig.web.json && cp src/web/index.html dist-web/index.html"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.6.0"
+  }
+}

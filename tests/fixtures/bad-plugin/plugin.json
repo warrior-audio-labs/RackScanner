@@ -1,0 +1,8 @@
+{
+  "slug": "Bad Plugin",
+  "name": "Bad Plugin",
+  "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
+  "brand": "Example",
+  "modules": [{ "slug": "Bad", "name": "Bad", "description": "Seeded violations fixture.", "tags": ["Utility"] }]
+}

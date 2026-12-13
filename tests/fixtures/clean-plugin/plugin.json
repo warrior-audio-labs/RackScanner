@@ -1,0 +1,8 @@
+{
+  "slug": "CleanGain",
+  "name": "CleanGain",
+  "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
+  "brand": "Example",
+  "modules": [{ "slug": "CleanGain", "name": "Clean Gain", "description": "Clean fixture.", "tags": ["Utility"] }]
+}

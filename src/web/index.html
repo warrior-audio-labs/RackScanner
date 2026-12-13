@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rack Scanner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 62rem; padding: 0 1rem; line-height: 1.5; }
+  fieldset { border: 1px solid #888; border-radius: 0.5rem; margin: 1rem 0; }
+  label { display: inline-block; margin-right: 1rem; }
+  input[type="text"], input[type="search"] { min-width: 22rem; padding: 0.35rem; }
+  button { padding: 0.4rem 0.9rem; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #66aaff; outline-offset: 2px; }
+  .finding-head { display: block; width: 100%; text-align: left; margin-top: 0.6rem; }
+  .finding-detail { margin: 0.4rem 0 0.8rem 1rem; }
+  .sev-blocker { color: #b00020; } .sev-warning { color: #8a5a00; } .sev-suggestion { color: #2456a6; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rack Scanner</h1>
+  <p>Audit a VCV Rack plugin for RackAccess accessibility. Paste or type the
+     path of a plugin project folder (source audit) or a
+     <code>.vcvplugin</code> file (package audit), then run the audit.</p>
+</header>
+<main>
+  <form id="audit-form">
+    <div>
+      <label for="target-path">Plugin folder or package path</label><br>
+      <input type="text" id="target-path" name="target" size="64"
+             placeholder="/path/to/plugin-project or /path/to/plugin.vcvplugin" autocomplete="off">
+      <button type="submit" id="run-audit">Run audit</button>
+    </div>
+    <fieldset>
+      <legend>Show findings</legend>
+      <label><input type="checkbox" id="show-blocker" checked> Blockers</label>
+      <label><input type="checkbox" id="show-warning" checked> Warnings</label>
+      <label><input type="checkbox" id="show-suggestion" checked> Suggestions</label>
+      <label for="search">Search findings</label>
+      <input type="search" id="search" placeholder="rule, file or text">
+    </fieldset>
+    <div>
+      <button type="button" id="export-html">Export HTML report</button>
+      <button type="button" id="export-json">Export JSON report</button>
+    </div>
+  </form>
+
+  <section aria-labelledby="summary-heading">
+    <h2 id="summary-heading">Summary</h2>
+    <p id="summary" role="status" aria-live="polite">No audit run yet.</p>
+    <div id="notes"></div>
+  </section>
+
+  <section aria-labelledby="findings-heading">
+    <h2 id="findings-heading">Findings</h2>
+    <ul id="findings"></ul>
+  </section>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
